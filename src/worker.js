@@ -116,7 +116,7 @@ $("updateBtn").onclick=()=>{const waiting=reg.waiting;if(!waiting){$("updateCard
 async function init(){try{const d=await api('/api/me');me=d.user;showApp();syncExistingPush()}catch{showAuth()}updateNotifyButton()}
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{scope:"/"}).then(setupAppUpdates).catch(()=>{}))}
 init();
-</script></body></html>;
+</script></body></html>`;
 const COOKIE="mythix_session";
 const ADMIN_BOOTSTRAP_KEY="first_admin_user_id";
 const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store",...headers}});
