@@ -8,6 +8,10 @@ database_name = "mythix-hub"
 database_id = "21ad938e-a2d5-4ee8-a173-e34bc0eef9e2"
 migrations_dir = "migrations"
 
+[[kv_namespaces]]
+binding = "UPLOADS"
+id = "ee8ce598be4e42ccafeadc13f9d7e192"
+
 [[durable_objects.bindings]]
 name = "LIKE_MONITOR"
 class_name = "LikeMonitor"
