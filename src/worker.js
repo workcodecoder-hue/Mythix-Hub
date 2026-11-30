@@ -232,7 +232,7 @@ async function handle(req,env){
  }
  if(p==="/api/auth/logout"&&m==="POST")return json({ok:true},200,{"set-cookie":cookie("",0)});
  const user=await current(req,env);
- if(p==="/api/me"&&m==="GET")return user?json({authenticated:true,user:cleanUser(user)}):json({authenticated:false},401);
+ if(p==="/api/me"&&m==="GET"){if(!user)return json({authenticated:false},401);const token=await session(user,env);return json({authenticated:true,user:cleanUser(user),sessionToken:token},200,{"set-cookie":cookie(token,31536000)})}
 
  if(p==="/api/push/subscribe"&&m==="POST"){
   const d=await body(req),endpoint=String(d.endpoint||""),p256dh=String(d.keys?.p256dh||""),auth=String(d.keys?.auth||"");
